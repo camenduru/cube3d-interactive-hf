@@ -40,11 +40,6 @@ def handle_text_prompt(input_prompt, ):
 
 def build_interface():
     """Build UI for gradio app
-
-    Three tabs:
-    - Scene Generation
-    - Scene Completion
-    - Scene Understanding
     """
     title = "Cube 3D"
     with gr.Blocks(theme=gr.themes.Soft(), title=title, fill_width=True) as interface:
