@@ -4,7 +4,9 @@ import os
 import torch
 import trimesh
 import sys
-sys.path.append("cube")
+
+sys.path.append(Path(__file__) / 'cube')
+
 from cube3d.inference.engine import EngineFast
 from pathlib import Path
 import uuid
