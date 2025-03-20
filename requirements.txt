@@ -1,4 +1,4 @@
 gradio
 torch
 trimesh
--e  ./cube
+git+https://github.com/Roblox/cube.git
