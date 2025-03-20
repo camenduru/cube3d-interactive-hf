@@ -9,6 +9,10 @@ from pathlib import Path
 pathdir = Path(__file__).parent / 'cube'
 sys.path.append(pathdir.as_posix())
 
+print(__file__)
+print(os.listdir())
+print(pathdir.as_posix())
+
 from cube3d.inference.engine import EngineFast
 from pathlib import Path
 import uuid
