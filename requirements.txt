@@ -1,3 +1,4 @@
-torch
 gradio
+torch
 trimesh
+transformers
