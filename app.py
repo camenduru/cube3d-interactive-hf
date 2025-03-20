@@ -14,7 +14,7 @@ print(os.listdir())
 print(os.listdir('cube'))
 print(pathdir.as_posix())
 
-from cube3d.inference.engine import EngineFast
+from cube3d.inference.engine import EngineFast, Engine
 from pathlib import Path
 import uuid
 import shutil
