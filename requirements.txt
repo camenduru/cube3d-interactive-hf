@@ -1,4 +1,4 @@
 gradio
 torch
 trimesh
-transformers
+-e  ./cube
