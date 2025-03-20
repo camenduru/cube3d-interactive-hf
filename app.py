@@ -6,7 +6,8 @@ import trimesh
 import sys
 from pathlib import Path
 
-sys.path.append(Path(__file__) / 'cube')
+pathdir = Path(__file__).parent / 'cube'
+sys.path.append(pathdir.as_posix())
 
 from cube3d.inference.engine import EngineFast
 from pathlib import Path
