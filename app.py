@@ -44,7 +44,8 @@ def handle_text_prompt(input_prompt):
     # save output
     vertices, faces = mesh_v_f[0][0], mesh_v_f[0][1]
     save_folder = gen_save_folder()
-    output_path = os.path.join(save_folder, "output.obj")
+    output_path = os.path.join(save_folder, "output.glb")
+    
     trimesh.Trimesh(vertices=vertices, faces=faces).export(output_path)
     return output_path
 
