@@ -121,7 +121,7 @@ if __name__=="__main__":
     config_path = args.config_path
     gpt_ckpt_path = "./model_weights/shape_gpt.safetensors"
     shape_ckpt_path = "./model_weights/shape_tokenizer.safetensors"
-    engine_fast = EngineFast(
+    engine_fast = Engine(
         config_path,
         gpt_ckpt_path, 
         shape_ckpt_path,
