@@ -9,10 +9,10 @@ from pathlib import Path
 pathdir = Path(__file__).parent / 'cube'
 sys.path.append(pathdir.as_posix())
 
-print(__file__)
-print(os.listdir())
-print(os.listdir('cube'))
-print(pathdir.as_posix())
+# print(__file__)
+# print(os.listdir())
+# print(os.listdir('cube'))
+# print(pathdir.as_posix())
 
 from cube3d.inference.engine import EngineFast, Engine
 from pathlib import Path
@@ -40,6 +40,7 @@ def gen_save_folder(max_size=200):
     return new_folder
 
 def handle_text_prompt(input_prompt):
+    print(f"prompt: {input_prompt}")
     mesh_v_f = GLOBAL_STATE["engine_fast"].t2s([input_prompt], use_kv_cache=True, resolution_base=8.0)
     # save output
     vertices, faces = mesh_v_f[0][0], mesh_v_f[0][1]
