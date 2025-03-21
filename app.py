@@ -132,5 +132,5 @@ if __name__=="__main__":
     os.makedirs(GLOBAL_STATE["SAVE_DIR"], exist_ok=True)
 
     demo = build_interface()
-    demo.queue(default_concurrency_limit=None)
+    demo.queue(default_concurrency_limit=1)
     demo.launch()
