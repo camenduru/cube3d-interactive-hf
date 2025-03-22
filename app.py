@@ -39,9 +39,10 @@ def gen_save_folder(max_size=200):
 
     return new_folder
 
-def handle_text_prompt(input_prompt):
-    print(f"prompt: {input_prompt}")
-    mesh_v_f = GLOBAL_STATE["engine_fast"].t2s([input_prompt], use_kv_cache=True, resolution_base=8.0)
+def handle_text_prompt(input_prompt, variance):
+    print(f"prompt: {input_prompt}, variance: {variance}")
+    top_p = None if variance == 0 else (100 - variance) / 100.0
+    mesh_v_f = GLOBAL_STATE["engine_fast"].t2s([input_prompt], use_kv_cache=True, resolution_base=8.0, top_p=top_p)
     # save output
     vertices, faces = mesh_v_f[0][0], mesh_v_f[0][1]
     save_folder = gen_save_folder()
@@ -57,6 +58,7 @@ def build_interface():
         gr.Markdown(
             f"""
             # {title}
+            # Check out our [Github](https://github.com/Roblox/cube) to try it on your own machine!
             """
         )
 
@@ -74,11 +76,13 @@ def build_interface():
                 model3d = gr.Model3D(
                     label="Output", height="45em", interactive=False
                 )
+                variance = gr.Slider(minimum=0, maximum=99, step=1, value=0, label="Variance")
     
         submit_button.click(
             handle_text_prompt,
             inputs=[
-                input_text_box
+                input_text_box,
+                variance
             ],
             outputs=[
                 model3d
