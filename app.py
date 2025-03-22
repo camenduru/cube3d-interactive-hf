@@ -70,13 +70,13 @@ def build_interface():
                         label="Prompt",
                         lines=2,
                     )
+                    variance = gr.Slider(minimum=0, maximum=99, step=1, value=0, label="Variance")
                 with gr.Row():
                     submit_button = gr.Button("Submit", variant="primary")
             with gr.Column(scale=3):
                 model3d = gr.Model3D(
                     label="Output", height="45em", interactive=False
                 )
-                variance = gr.Slider(minimum=0, maximum=99, step=1, value=0, label="Variance")
     
         submit_button.click(
             handle_text_prompt,
