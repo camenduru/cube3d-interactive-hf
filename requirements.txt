@@ -1,4 +1,7 @@
-gradio
-torch
-trimesh
-git+https://github.com/Roblox/cube.git
+gradio==3.41.2
+transformers==4.36.2
+torch==2.1.0
+svgwrite==1.4.1
+cairosvg==2.7.0
+speechrecognition==3.10.0
+pyaudio==0.2.13
