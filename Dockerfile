@@ -30,6 +30,6 @@ RUN git clone https://github.com/Roblox/cube.git
 
 WORKDIR /home/user/app/cube
 RUN pip install .[meshlab]
-RUN huggingface-cli download Roblox/cube3d-v0.1 --local-dir ./model_weights
+RUN huggingface-cli download Roblox/cube3d-v0.5 --local-dir ./model_weights
 
 WORKDIR /home/user/app
