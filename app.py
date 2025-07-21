@@ -7,6 +7,8 @@ import trimesh
 import sys
 from pathlib import Path
 import numpy as np
+import json
+from datetime import datetime
 
 pathdir = Path(__file__).parent / 'cube'
 sys.path.append(pathdir.as_posix())
@@ -51,6 +53,25 @@ def gen_save_folder(max_size=200):
 
 @spaces.GPU
 def handle_text_prompt(input_prompt, use_bbox = True, bbox_x=1.0, bbox_y=1.0, bbox_z=1.0, hi_res=False):
+    # Create debug info
+    debug_info = {
+        "timestamp": datetime.now().isoformat(),
+        "prompt": input_prompt,
+        "use_bbox": use_bbox,
+        "bbox_x": bbox_x,
+        "bbox_y": bbox_y,
+        "bbox_z": bbox_z,
+        "hi_res": hi_res
+    }
+    
+    # Save to persistent storage
+    data_dir = "/data"
+    os.makedirs(data_dir, exist_ok=True)
+    
+    prompt_file = os.path.join(data_dir, "prompt_log.jsonl")
+    with open(prompt_file, "a") as f:
+        f.write(json.dumps(debug_info) + "\n")
+    
     print(f"prompt: {input_prompt}, use_bbox: {use_bbox}, bbox_x: {bbox_x}, bbox_y: {bbox_y}, bbox_z: {bbox_z}, hi_res: {hi_res}")
 
     if "engine_fast" not in GLOBAL_STATE: 
