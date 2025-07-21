@@ -1,4 +1,5 @@
 gradio
 torch
 trimesh
+pymeshlab
 git+https://github.com/Roblox/cube.git

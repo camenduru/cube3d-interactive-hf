@@ -75,10 +75,12 @@ def save_mesh(ms: pymeshlab.MeshSet, output_path: str):
     logging.info(f"Mesh saved to {output_path}.")
 
 
-def postprocess_mesh(ms: pymeshlab.MeshSet, target_face_num: int, output_path: str):
+def postprocess_mesh(ms: pymeshlab.MeshSet, target_face_num: int):
     """
     Postprocess the mesh to the target number of faces.
     """
     cleanup(ms)
     remove_floaters(ms)
     simplify_mesh(ms, target_face_num)
+    mesh = ms.current_mesh()
+    return mesh.vertex_matrix(), mesh.face_matrix()
