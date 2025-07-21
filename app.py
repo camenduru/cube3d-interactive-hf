@@ -171,7 +171,7 @@ def generate(args):
 
     demo = build_interface()
     demo.queue(default_concurrency_limit=1)
-    demo.launch(share=True)
+    demo.launch()
 
 if __name__=="__main__":
 
