@@ -141,7 +141,7 @@ def build_interface():
                         lines=2,
                     )
 
-                    use_bbox = gr.Checkbox(label="Use Bbox", value=False)
+                    use_bbox = gr.Checkbox(label="Use Bounding Box", value=False)
 
                     with gr.Group() as bbox_group:
                         bbox_x = gr.Slider(minimum=0.1, maximum=2.0, step=0.1, value=1.0, label="Length", interactive=False)
